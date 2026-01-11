@@ -1,0 +1,26 @@
+<div class="card movie-card">
+    <div class="card-header">
+        {{ movie.original_title || movie.title }}
+    </div>
+
+    <div class="card-body p-0 position-relative">
+
+        <img
+            [src]="movie.poster_path
+              ? 'https://image.tmdb.org/t/p/w500' + movie.poster_path
+              : 'https://image.tmdb.org/t/p/w780' + movie.backdrop_path"
+            class="movie-img"
+            alt=""
+        />
+
+        <div class="movie-content">
+            <h5>{{ movie.original_title || movie.title }}</h5>
+            <p>{{ movie.overview }}</p>
+        </div>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+        <button mat-raised-button color="primary">Edit</button>
+        <button mat-raised-button color="warn">Remove</button>
+    </div>
+</div>

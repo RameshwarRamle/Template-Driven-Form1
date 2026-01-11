@@ -1,0 +1,46 @@
+<div class="card p-3">
+
+    <div *ngIf="!mobile.isAvailable" class="not-available-overlay">
+        Not Available
+    </div>
+
+    <div [class.card-blur]="!mobile.isAvailable" class="card-content">
+
+    <div class="row">
+        <div class="col-md-3">
+            <img class="img-fluid" *ngIf="mobile.image; else noimg" [src]="mobile.image" alt="">
+
+            <ng-template #noimg>
+                <div class="d-flex justify-content-center align-items-center h-100 text-center">
+                    <h1>No Image Aailable!!!</h1>
+                </div>
+            </ng-template>
+        </div>
+
+        <div class="col-md-7">
+            <ul class="list-group">
+                <h1>{{mobile.name}} <span>({{mobile.brand}})</span> </h1>
+                <li class="list-group-item" *ngFor="let l of mobile.features">
+                    {{l}}
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-2 d-flex flex-column justify-content-between align-items-center">
+
+            <strong class="badge p-2" [ngClass]="{
+            'bg-success': mobile.rating > 4,
+            'bg-warning':mobile.rating > 3 && mobile.rating <= 4,
+            'bg-danger':mobile.rating <= 3
+            }">{{mobile.rating}}</strong>
+            <strong class="text-danger" *ngIf="mobile.noOfItems < 10">
+                Only few left ({{ mobile.noOfItems }})
+            </strong>
+
+            <strong class="text-success" *ngIf="mobile.noOfItems >= 10">
+                available ({{ mobile.noOfItems }})
+            </strong>
+            <strong class="text-primary">{{mobile.price | currency:'USD'}}</strong>
+        </div>
+    </div>
+</div>
+

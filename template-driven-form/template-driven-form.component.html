@@ -1,0 +1,110 @@
+<div class="container">
+    <div class="row">
+        <div class="col-8 offset-2">
+            <div class="card p-3">
+                <form #Signupform="ngForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group">
+                        <label for="Username">Username</label>
+                        <input required minlength="8" pattern="^[a-zA-Z]{8,}$" ngModel #Username="ngModel" type="text"
+                            class="form-control" name="Username">
+
+                        <strong class="text-danger" *ngIf="Username.touched && Username.hasError('required')">
+                            Username Required field!!!
+                        </strong>
+
+                        <strong class="text-danger" *ngIf="Username.dirty && Username.hasError('minlength')">
+                            Username should be atleast 8 characters
+                            actual length is {{Username.errors?.['minlength'].actualLength}}
+                        </strong>
+
+                        <strong class="text-danger" *ngIf="Username.dirty && Username.hasError('pattern')">
+                            Only letters allowed!!!
+                        </strong>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input required pattern="^[a-zA-Z]{4}[0-9]{2}[a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                            ngModel #email="ngModel" type="text" class="form-control" name="email">
+
+                        <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+                            Email is Required field!!!
+                        </strong>
+
+                        <strong class="text-danger" *ngIf="email.dirty && email.hasError('pattern')">
+                            Email should start with 4 char 2 numbers(e.g abcd12@gmail.com)
+                        </strong>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="question">Secret Question</label>
+
+                        <select id="question" name="question" class="form-control" ngModel required #question="ngModel">
+                            <option value="" disabled selected>Select Question</option>
+                            <option value="Favourite Sports">Favourite Sports</option>
+                            <option value="Favourite Book">Favourite Book</option>
+                            <option value="Favourite Song">Favourite Song</option>
+                        </select>
+
+                        <strong class="text-danger" *ngIf="question.touched && question.hasError('required')">
+                            Please select a secret question
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="answer">Answer</label>
+
+                        <textarea required ngModel #answer="ngModel" type="text" class="form-control"
+                            name="answer"></textarea>
+
+                        <strong class="text-danger" *ngIf="answer.touched && answer.hasError('required')">
+                            Answer is required field!!!
+                        </strong>
+                    </div>
+
+                    <div class="form-group form-check">
+                        <input #subscribe="ngModel" type="checkbox" class="form-check-input" id="subscribe"
+                            name="subscribe" ngModel>
+
+                        <label class="form-check-label" for="subscribe">
+                            Subscribe for daily mails
+                        </label>
+                    </div>
+
+
+
+
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="contactPreference" value="email" ngModel
+                                required #contactPreference="ngModel">
+                            <label class="form-check-label">
+                                Email
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="contactPreference" value="phone" ngModel>
+                            <label class="form-check-label">
+                                Phone
+                            </label>
+                        </div>
+
+                    
+                        <strong class="text-danger"
+                            *ngIf="contactPreference.touched && contactPreference.hasError('required')">
+                            Please select contact preference
+                        </strong>
+                    </div>
+
+                    <button mat-raised-button color="primary" class="btn-block"
+                        [disabled]="!Signupform.valid">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

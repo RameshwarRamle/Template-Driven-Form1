@@ -1,0 +1,16 @@
+
+.card-blur{
+    filter:blur(2px);
+    opacity:0.8;
+}
+
+.not-available-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: red;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 10;
+}
